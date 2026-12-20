@@ -5,7 +5,10 @@ RUN pip install --no-cache-dir \
         pytest==9.1.1 \
         pytest-json-ctrf==0.5.2
 
-RUN mkdir -p /app /app/data /app/output /logs/verifier
+# Replays use uid/gid 65534. Only the output directory needs to be writable.
+RUN mkdir -p /app /app/data /app/output /logs/verifier \
+    && chgrp 65534 /app/output \
+    && chmod 0770 /app/output
 
 COPY . /tests
 
